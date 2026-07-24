@@ -8,6 +8,20 @@ import Reveal from './Reveal.jsx'
 export default function AuthLayout({ title, intro, image, imageAlt, caption, children, aside }) {
   return (
     <section id="top" className="lg:grid lg:min-h-[calc(100vh-76px)] lg:grid-cols-[1.05fr_1fr]">
+      {/* Compact banner for phones/tablets, since the full-bleed photo is desktop-only. */}
+      <figure className="relative h-48 w-full overflow-hidden bg-panelDeep sm:h-60 lg:hidden">
+        <img src={image} alt={imageAlt} className="absolute inset-0 h-full w-full object-cover" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/70 via-black/20 to-transparent"
+        />
+        {caption && (
+          <figcaption className="absolute inset-x-0 bottom-0 p-5 text-[13px] text-white/85">
+            {caption}
+          </figcaption>
+        )}
+      </figure>
+
       <div className="shell flex flex-col justify-center py-10 sm:py-14 lg:max-w-none lg:py-20 lg:pl-16 lg:pr-14">
         <div className="w-full lg:max-w-[520px]">
           <Reveal>
